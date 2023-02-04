@@ -11,9 +11,7 @@ _# Nidhin Joseph_
 ### Work Experience
 
 **July 2015 – August 2022**
-> Oracle, Trivandrum, Kerala, India
-> Full Stack Developer - Principal Applications Engineer
+> Oracle, Trivandrum, Kerala, India || Full Stack Developer - Principal Applications Engineer
 
 **September 2012 – July 2015**
-> Tata Elxsi, Trivandrum, Kerala, India
-> Full Stack Developer – Senior Engineer
+> Tata Elxsi, Trivandrum, Kerala, India || Full Stack Developer – Senior Engineer
