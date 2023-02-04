@@ -2,16 +2,6 @@
 
 **Nidhin Joseph**
 
-### Education
-
-#### September 2022 – Present
-
-Master of Computer Science by Coursework, University of New Brunswick, Fredericton, NB, Canada
-
-#### April 2008 - May 2012
-
-Bachelor of Technology in Computer Science & Engineering, Mahatma Gandhi University, Kerala, India
-
 ### Work Experience
 
 #### July 2015 – August 2022
@@ -25,3 +15,14 @@ Full Stack Developer - Principal Applications Engineer
 Tata Elxsi, Trivandrum, Kerala, India
 
 Full Stack Developer – Senior Engineer
+
+
+### Education
+
+#### September 2022 – Present
+
+Master of Computer Science by Coursework, University of New Brunswick, Fredericton, NB, Canada
+
+#### April 2008 - May 2012
+
+Bachelor of Technology in Computer Science & Engineering, Mahatma Gandhi University, Kerala, India
