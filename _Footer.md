@@ -6,7 +6,7 @@ _Nidhin Joseph_
 
 #### September 2022 – Present
 
-Master of Computer Science by Coursework, University of New Brunswick, Fredericton, NB
+Master of Computer Science by Coursework, University of New Brunswick, Fredericton, NB, Canada
 
 #### April 2008 - May 2012
 
