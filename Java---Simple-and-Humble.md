@@ -11,25 +11,25 @@ In addition to the JVM and the rt.jar library, the JRE also includes other tools
 JDK (Java Development Kit) is a fully loaded development kit for Java, including JRE and the development tools necessary to build, run and debug Java applications.
 
 # How Java works as a platform-independent language
-Java is a compiled and interpreted language. When you write a Java program, it is compiled into bytecode, a platform-independent representation of the program's instructions. The bytecode is then executed by the Java Virtual Machine (JVM), which acts as an interpreter, translating the bytecode into machine code that the underlying hardware can execute.
+Java is a compiled and interpreted language. A bytecode is generated when a Java program is compiled, a platform-independent representation of the program's instructions. The bytecode is then executed by the Java Virtual Machine (JVM), which acts as an interpreter, translating the bytecode into machine code that the underlying hardware can execute.
 
 # Just-In-Time
 JIT (Just-In-Time) is a component of the Java Virtual Machine (JVM) that is responsible for improving the performance of Java applications by compiling Java bytecode into native machine code just before it is executed.
 
-When a Java program is executed, the JVM first interprets the bytecode, which is a compact and portable representation of the program's instructions. The JIT compiler then analyzes the frequently executed sections of the code and compiles them into native machine code, which can be executed more efficiently by the underlying hardware.
+When a Java program is executed, the JVM first interprets the bytecode, a compact and portable representation of the program's instructions. The JIT compiler then analyzes the frequently executed sections of the code and compiles them into native machine code, which can be executed more efficiently by the underlying hardware.
 
-The JIT compiler is designed to provide a balance between performance and resource usage. It dynamically compiles only the code that is frequently executed, allowing the JVM to maintain good performance even when executing complex applications. The JIT compiler can also optimize the code for the specific hardware and operating system it is running on, further improving performance.
+The JIT compiler is designed to balance performance and resource usage. It dynamically compiles only the code frequently executed, allowing the JVM to maintain good performance even when executing complex applications. The JIT compiler can also optimize the code for the specific hardware and operating system it runs on, further improving performance.
 
 # Memory allocation
 
-In case of Java, the variable references are stored in the Stack and the actual objects are created in the Heap. Hence, we compare two objects using ==, the address hashes are compared (For example, instance1 == instance2 always returns false).
+In the case of Java, the variable references are stored in the Stack, and the actual objects are created in the Heap. Hence, we compare two objects using ==, the address hashes are compared (For example, instance1 == instance2 always returns false).
 
-However, for strings, the equality check will return true for literals because of the concept of string pools. Literals are stored in a separate space in the Heap named String pools. The literals are re-used from the same pool. String a = “123”; String b = “123” a == b => will return true.
+However, the equality check for strings will return true for literals because of the concept of string pools. Literals are stored in a separate space in the Heap named String pools. The literals are re-used from the same pool. String a = “123”; String b = “123” a == b => will return true.
 
-At the same time, String c = new String (“123”) won’t use string pools; instead, it will create a new instance of 123 in the Heap. To force the usage of string pools in this case, we may use the intern() method.
+At the same time, String c = new String (“123”) won’t use string pools; instead, it will create a new instance of 123 in the Heap. In this case, we may use the intern() method to force the usage of string pools.
 
 # Garbage collection
-JVM is responsible for garbage collection in Java, and it uses the Mark & Sweep method to perform the same.
+JVM is responsible for garbage collection in Java and uses the Mark & Sweep method to perform the same.
 
 ## Mark and Sweep 
 First, mark referenced heap allocations from the stack. And during the sweep phase, remove unmarked allocations in the Heap. 
@@ -43,23 +43,23 @@ Note: Runtime threads are paused when mark and sweep execute.
 
 # Lambda Functions
 ## Consumer (Simple lambda function)
-Accepts arguments, but provides no return value:
+Accepts arguments but provides no return value:
 
 `Consumer<String> printItem = n -> System.out.println(n); Students.forEach(printItem);`
 
 ## Function
-Accepts arguments, and also provides a return value:
+Accepts arguments and also provides a return value:
 
 `Function<String, String> Fn = n -> n * n;`
 
 ## Predicate
-Accepts a type (eg. Integer when using IntPredicate), returns a boolean value:
+Accepts a type (e.g. Integer when using IntPredicate) and returns a boolean value:
 
 `IntPredicate isEven = n -> n % 2 == 0 `
 `isEven.test(3);`
 
 ## Supplier
-Takes no input, but returns a value:
+It takes no input but returns a value:
 
 `Supplier<Double> rand = () => Math.random() * 100 `
 `rand.get()`
@@ -69,17 +69,17 @@ Takes no input, but returns a value:
 
 # Stream API
 
-The Stream API in Java is a powerful and flexible mechanism for processing collections of data in a functional and declarative way. It was introduced in Java 8 as a part of the java.util.stream package and provides a way to represent a sequence of elements as a stream and perform operations on the elements in the stream.
+The Stream API in Java is a powerful and flexible mechanism for processing collections in a functional and declarative way. It was introduced in Java 8 as a part of the java.util.stream package and provides a way to represent a sequence of elements as a stream and perform operations on the elements in the stream.
 
 `Stream<String> myStream = Stream.of(“a”, “b”, “c”);`
 `Arrays.stream() List.stream().forEach(System.out::println) `
 
 
 ## Parallel Streams 
-Paralle Streams are a type of stream that allow processing elements in parallel using multiple cores or processors. Parallel streams are designed to improve the performance of stream operations on large data sets by dividing the work into smaller tasks and processing them in parallel.
+Parallel Streams are a type of stream that allows the processing of elements in parallel using multiple cores or processors. Parallel streams are designed to improve the performance of stream operations on large data sets by dividing the work into smaller tasks and processing them in parallel.
 
 `List.parallelStream().forEach(System.out::println)`
 
-However, it's important to be aware of the challenges that come with parallel processing and to carefully design and implement parallel stream processing to ensure optimal performance and scalability. When splitting into substreams, there is a performance overhead, which should be only used when the stream is so large, or the task performed on each item is complex and time-consuming.
+However, it's important to be aware of the challenges of parallel processing and carefully design and implement parallel stream processing to ensure optimal performance and scalability. When splitting into substreams, there is a performance overhead, which should be only used when the stream is so large or the task performed on each item is complex and time-consuming.
 
 
