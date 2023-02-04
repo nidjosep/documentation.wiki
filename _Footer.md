@@ -1,4 +1,4 @@
-_**# Nidhin Joseph**_
+_# Nidhin Joseph_
 
 ## Education
 
