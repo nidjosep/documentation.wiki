@@ -1,6 +1,6 @@
 ## Author
 
-_Nidhin Joseph_
+**Nidhin Joseph**
 
 ### Education
 
