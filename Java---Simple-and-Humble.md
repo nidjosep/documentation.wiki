@@ -22,7 +22,7 @@ The JIT compiler is designed to balance performance and resource usage. It dynam
 
 # Memory Allocation
 
-In the case of Java, the variable references are stored in the Stack, and the actual objects are created in the Heap. Hence, we compare two objects using ==, the address hashes are compared (For example, instance1 == instance2 always returns false).
+In the case of Java, the variable references are stored in the stack, and the actual objects are created in the heap. Hence, we compare two objects using ==, the address hashes are compared (For example, instance1 == instance2 always returns false).
 
 However, the equality check for strings will return true for literals because of the concept of string pools. Literals are stored in a separate space in the Heap named String pools. The literals are re-used from the same pool. String a = “123”; String b = “123” a == b => will return true.
 
@@ -43,7 +43,8 @@ public static Integer valueOf(int i) {
 JVM is responsible for garbage collection in Java and uses the Mark & Sweep method to perform the same.
 
 ## Mark and Sweep 
-First, mark referenced heap allocations from the stack. And during the sweep phase, remove unmarked allocations in the Heap. 
+1. Mark all memory allocations in the heap that has a valid reference from stack
+2. Remove unmarked or unreferenced memory allocations in heap during the sweep phase 
 
 ## Young & Old Generation 
 The young generation is the heap space at which the objects are placed immediately when they are created. GC happens more often in this space as most variable scopes are supposed to end quickly. Mark and sweep move unreferenced allocations to S1 first, then to S0 and later to the old generation. 
