@@ -2,25 +2,25 @@
 # JVM (Java Virtual Machine)
 The JVM specification is both a specification and a virtual machine. The Java Virtual Machine (JVM) implements the JVM specification. JVM is responsible for running compiled java code (byte code), which is platform dependent. However, JVM implementations are platform specific.
 
-# JRE
-JRE (Java Runtime Environment) is a set of software tools that provides a runtime environment for executing Java code. It includes the JVM (Java Virtual Machine) and a set of libraries and tools necessary for running Java applications. The set of libraries includes rt.jar, which is a set of Java standard class libraries that provide a comprehensive set of APIs for performing common tasks such as reading and writing to the file system, networking, and graphical user interfaces.
+# JRE (Java Runtime Environment)
+JRE is a set of software tools that provides a runtime environment for executing Java code. It includes the JVM (Java Virtual Machine) and a set of libraries and tools necessary for running Java applications. The set of libraries includes rt.jar, which is a set of Java standard class libraries that provide a comprehensive set of APIs for performing common tasks such as reading and writing to the file system, networking, and graphical user interfaces.
 
 In addition to the JVM and the rt.jar library, the JRE also includes other tools, such as the Java plugin for web browsers and the Java Web Start technology for launching Java applications over the network.
 
-# JDK
-JDK (Java Development Kit) is a fully loaded development kit for Java, including JRE and the development tools necessary to build, run and debug Java applications.
+# JDK (Java Development Kit)
+JDK is a fully loaded development kit for Java, including JRE and the development tools necessary to build, run and debug Java applications.
 
 # Java - Compiler or Interpreter
 Java is a compiled and interpreted language. A bytecode is generated when a Java program is compiled, a platform-independent representation of the program's instructions. The bytecode is then executed by the Java Virtual Machine (JVM), which acts as an interpreter, translating the bytecode into machine code that the underlying hardware can execute.
 
-# Just-In-Time Compiler
-JIT (Just-In-Time) is a component of the Java Virtual Machine (JVM) that is responsible for improving the performance of Java applications by compiling Java bytecode into native machine code just before it is executed.
+# JIT (Just-In-Time) Compiler
+JIT is a component of the Java Virtual Machine (JVM) that is responsible for improving the performance of Java applications by compiling Java bytecode into native machine code just before it is executed.
 
 When a Java program is executed, the JVM first interprets the bytecode, a compact and portable representation of the program's instructions. The JIT compiler then analyzes the frequently executed sections of the code and compiles them into native machine code, which can be executed more efficiently by the underlying hardware.
 
 The JIT compiler is designed to balance performance and resource usage. It dynamically compiles only the code frequently executed, allowing the JVM to maintain good performance even when executing complex applications. The JIT compiler can also optimize the code for the specific hardware and operating system it runs on, further improving performance.
 
-# Memory allocation
+# Memory Allocation
 
 In the case of Java, the variable references are stored in the Stack, and the actual objects are created in the Heap. Hence, we compare two objects using ==, the address hashes are compared (For example, instance1 == instance2 always returns false).
 
@@ -39,13 +39,13 @@ public static Integer valueOf(int i) {
 }
 ```
 
-# Garbage collection
+# Garbage Collection
 JVM is responsible for garbage collection in Java and uses the Mark & Sweep method to perform the same.
 
 ## Mark and Sweep 
 First, mark referenced heap allocations from the stack. And during the sweep phase, remove unmarked allocations in the Heap. 
 
-## Young & Old generation 
+## Young & Old Generation 
 The young generation is the heap space at which the objects are placed immediately when they are created. GC happens more often in this space as most variable scopes are supposed to end quickly. Mark and sweep move unreferenced allocations to S1 first, then to S0 and later to the old generation. 
 
 System.gc() is a request or suggestion to Java runtime. It does not either guarantee a gc call or a call to the finalize() method, which is supposed to be executed just before deleting an instance. 
