@@ -140,5 +140,16 @@ List<Integer> studentIDs = combinedBatch.stream()
 * toArray
 * min
 * max
+* reduce
 * forEach
 * toArray
+
+eg.
+```
+//gives a single value as a response, max and min are internally using reduce
+Optional<String> names = combinedBatch.stream()
+        .flatMap(Collection::stream)
+        .map(s -> s.name)
+        .distinct()
+        .reduce((a, b) -> a + "," + b);
+````
