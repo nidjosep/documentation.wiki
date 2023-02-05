@@ -104,7 +104,7 @@ Arrays.stream() List.stream().filter(i -> i < 5).forEach(System.out::println)
 _**Note**: In the above example, **filter** accepts a **predicate**, and **forEach** accepts a **consumer** as documented in the Lamda functions section._
 
 ## Parallel Streams 
-Parallel Streams are a type of stream that allows the processing of elements in parallel using multiple cores or processors. Parallel streams are designed to improve the performance of stream operations on large data sets by dividing the work into smaller tasks and processing them in parallel.
+Parallel Streams are a type of stream that allows the processing of elements in parallel using multiple cores or processors. Parallel streams are designed to improve the performance of stream operations on large data sets by dividing the work into smaller tasks and processing them in parallel. The parallel functionality is applied only to sub-streams, not to individual elements within those sub-streams. The processing of elements within each sub-stream is still done sequentially. Parallelism is achieved by processing different sub-streams concurrently.
 
 ```
 myList.parallelStream().forEach(System.out::println)
@@ -143,6 +143,12 @@ List<Integer> studentIDs = combinedBatch.stream()
 * reduce
 * forEach
 * toArray
+* sorted
+* anyMatch //returns true if at least one value match
+* allMatch //returns true if all values match
+* noneMatch //returns true if none of the values match
+* findAny
+* findFirst
 
 eg.
 ```
