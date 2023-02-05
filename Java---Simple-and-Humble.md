@@ -118,15 +118,26 @@ However, it's important to be aware of the challenges of parallel processing and
 * distinct
 * limit
 
-## Non-Terminal Stream Operations
+eg.
+```
+batchA = {s1, s2, s3}
+batchB = {s3, s5, s6}
+batchC = {s7, s8, s9} 
+
+combinedBatch = {batchA, batchB, batchC}
+
+List<Integer> studentIDs = combinedBatch.stream()
+        .flatMap(Collection::stream) //equivalent to x -> x.stream(), which is splitting each item into separate sub-streams
+        .filter(s -> s.marks < 10)
+        .map(s -> s.id)
+        .distinct()
+        .limit(1).toList();
+```
+
+## Terminal Stream Operations
 * collect
 * toArray
 * min
 * max
 * forEach
 * toArray
-
-
-
-
-
