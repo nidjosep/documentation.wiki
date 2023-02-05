@@ -30,12 +30,14 @@ At the same time, String c = new String (“123”) won’t use string pools; in
 
 Moreover, Java maintains an Integer pool from -128 to 127. The Integer.valueOf() method is also implemented to use the integer pool.
 
-`public static Integer valueOf(int i) {`
-    `if(i >= -128 && i <= IntegerCache.high)`
-        `return IntegerCache.cache[i + 128];`
-    `else`
-        `return new Integer(i);`
-`}`
+```
+public static Integer valueOf(int i) {
+    if(i >= -128 && i <= IntegerCache.high)
+        return IntegerCache.cache[i + 128];
+    else
+        return new Integer(i);
+}
+```
 
 # Garbage collection
 JVM is responsible for garbage collection in Java and uses the Mark & Sweep method to perform the same.
@@ -54,24 +56,32 @@ Note: Runtime threads are paused when mark and sweep execute.
 ## Consumer (Simple lambda function)
 Accepts arguments but provides no return value:
 
-`Consumer<String> printItem = n -> System.out.println(n); Students.forEach(printItem);`
+```
+Consumer<String> printItem = n -> System.out.println(n); Students.forEach(printItem);
+```
 
 ## Function
 Accepts arguments and also provides a return value:
 
-`Function<String, String> Fn = n -> n * n;`
+```
+Function<String, String> Fn = n -> n * n;
+```
 
 ## Predicate
 Accepts a type (e.g. Integer when using IntPredicate) and returns a boolean value:
 
-`IntPredicate isEven = n -> n % 2 == 0 `
-`isEven.test(3);`
+```
+IntPredicate isEven = n -> n % 2 == 0 
+isEven.test(3);
+```
 
 ## Supplier
 It takes no input but returns a value:
 
-`Supplier<Double> rand = () => Math.random() * 100 `
-`rand.get()`
+```
+Supplier<Double> rand = () => Math.random() * 100
+rand.get()
+```
 
 # Collections
 //TODO
@@ -80,14 +90,18 @@ It takes no input but returns a value:
 
 The Stream API in Java is a powerful and flexible mechanism for processing collections in a functional and declarative way. It was introduced in Java 8 as a part of the java.util.stream package and provides a way to represent a sequence of elements as a stream and perform operations on the elements in the stream.
 
-`Stream<String> myStream = Stream.of(“a”, “b”, “c”);`
-`Arrays.stream() List.stream().forEach(System.out::println) `
+```
+Stream<String> myStream = Stream.of(“a”, “b”, “c”);
+Arrays.stream() List.stream().forEach(System.out::println)
+```
 
 
 ## Parallel Streams 
 Parallel Streams are a type of stream that allows the processing of elements in parallel using multiple cores or processors. Parallel streams are designed to improve the performance of stream operations on large data sets by dividing the work into smaller tasks and processing them in parallel.
 
-`List.parallelStream().forEach(System.out::println)`
+```
+List.parallelStream().forEach(System.out::println)
+```
 
 However, it's important to be aware of the challenges of parallel processing and carefully design and implement parallel stream processing to ensure optimal performance and scalability. When splitting into substreams, there is a performance overhead, which should be only used when the stream is so large or the task performed on each item is complex and time-consuming.
 
