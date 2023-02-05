@@ -60,6 +60,14 @@ Accepts arguments but provides no return value:
 Consumer<String> printItem = n -> System.out.println(n); Students.forEach(printItem);
 ```
 
+## Supplier
+It takes no input but returns a value:
+
+```
+Supplier<Double> rand = () => Math.random() * 100
+rand.get()
+```
+
 ## Function
 Accepts arguments and also provides a return value:
 
@@ -75,13 +83,10 @@ IntPredicate isEven = n -> n % 2 == 0
 isEven.test(3);
 ```
 
-## Supplier
-It takes no input but returns a value:
-
-```
-Supplier<Double> rand = () => Math.random() * 100
-rand.get()
-```
+In short:
+* **Consumer** only consumes
+* **Supplier** only supplies
+* **Function**/**Predicate** consumes and supplies
 
 # Collections
 //TODO
@@ -91,18 +96,37 @@ rand.get()
 The Stream API in Java is a powerful and flexible mechanism for processing collections in a functional and declarative way. It was introduced in Java 8 as a part of the java.util.stream package and provides a way to represent a sequence of elements as a stream and perform operations on the elements in the stream.
 
 ```
-Stream<String> myStream = Stream.of(“a”, “b”, “c”);
-Arrays.stream() List.stream().forEach(System.out::println)
+Stream<Integer> myStream = Stream.of(1, 4, 10);
+Arrays.stream() List.stream().filter(i -> i < 5).forEach(System.out::println)
 ```
 
+_**Note**: In the above example, **filter** accepts a **predicate**, and **forEach** accepts a **consumer** as documented in the Lamda functions section._
 
 ## Parallel Streams 
 Parallel Streams are a type of stream that allows the processing of elements in parallel using multiple cores or processors. Parallel streams are designed to improve the performance of stream operations on large data sets by dividing the work into smaller tasks and processing them in parallel.
 
 ```
-List.parallelStream().forEach(System.out::println)
+myList.parallelStream().forEach(System.out::println)
 ```
 
 However, it's important to be aware of the challenges of parallel processing and carefully design and implement parallel stream processing to ensure optimal performance and scalability. When splitting into substreams, there is a performance overhead, which should be only used when the stream is so large or the task performed on each item is complex and time-consuming.
+
+## Non Terminal Stream Operations
+* filter
+* map => accepts one item and returns one item
+* flatMap => Converts stream to sub streams > myLits.stream().flatMap(i -> i.stream()).map(i -> i + 2).collect(Collectors.toList())
+* distinct
+* limit
+
+## Non Terminal Stream Operations
+* collect
+* toArray
+* min
+* max
+* forEach
+* toArray
+
+
+
 
 
