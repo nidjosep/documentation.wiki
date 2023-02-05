@@ -28,6 +28,15 @@ However, the equality check for strings will return true for literals because of
 
 At the same time, String c = new String (“123”) won’t use string pools; instead, it will create a new instance of 123 in the Heap. In this case, we may use the intern() method to force the usage of string pools.
 
+Moreover, Java maintains an Integer pool from -128 to 127. The Integer.valueOf() method is also implemented to use the integer pool.
+
+`public static Integer valueOf(int i) {`
+    `if(i >= -128 && i <= IntegerCache.high)`
+        `return IntegerCache.cache[i + 128];`
+    `else`
+        `return new Integer(i);`
+`}`
+
 # Garbage collection
 JVM is responsible for garbage collection in Java and uses the Mark & Sweep method to perform the same.
 
