@@ -10,10 +10,10 @@ In addition to the JVM and the rt.jar library, the JRE also includes other tools
 # JDK
 JDK (Java Development Kit) is a fully loaded development kit for Java, including JRE and the development tools necessary to build, run and debug Java applications.
 
-# How Java works as a platform-independent language
+# Java - Compiler or Interpreter
 Java is a compiled and interpreted language. A bytecode is generated when a Java program is compiled, a platform-independent representation of the program's instructions. The bytecode is then executed by the Java Virtual Machine (JVM), which acts as an interpreter, translating the bytecode into machine code that the underlying hardware can execute.
 
-# Just-In-Time
+# Just-In-Time Compiler
 JIT (Just-In-Time) is a component of the Java Virtual Machine (JVM) that is responsible for improving the performance of Java applications by compiling Java bytecode into native machine code just before it is executed.
 
 When a Java program is executed, the JVM first interprets the bytecode, a compact and portable representation of the program's instructions. The JIT compiler then analyzes the frequently executed sections of the code and compiles them into native machine code, which can be executed more efficiently by the underlying hardware.
