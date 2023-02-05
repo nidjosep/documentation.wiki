@@ -111,14 +111,14 @@ myList.parallelStream().forEach(System.out::println)
 
 However, it's important to be aware of the challenges of parallel processing and carefully design and implement parallel stream processing to ensure optimal performance and scalability. When splitting into substreams, there is a performance overhead, which should be only used when the stream is so large or the task performed on each item is complex and time-consuming.
 
-## Non Terminal Stream Operations
+## Non-Terminal Stream Operations
 * filter
 * map => accepts one item and returns one item
-* flatMap => Converts stream to sub streams > myLits.stream().flatMap(i -> i.stream()).map(i -> i + 2).collect(Collectors.toList())
+* flatMap => Converts stream to sub-streams => flatMap(i -> i.stream()).map(i -> i + 2)
 * distinct
 * limit
 
-## Non Terminal Stream Operations
+## Non-Terminal Stream Operations
 * collect
 * toArray
 * min
