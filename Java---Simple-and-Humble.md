@@ -2,7 +2,7 @@
 # JVM (Java Virtual Machine)
 The JVM specification is both a specification and a virtual machine. The Java Virtual Machine (JVM) implements the JVM specification. JVM is responsible for running compiled java code (byte code), which is platform dependent. However, JVM implementations are platform specific.
 
-#JRE
+# JRE
 JRE (Java Runtime Environment) is a set of software tools that provides a runtime environment for executing Java code. It includes the JVM (Java Virtual Machine) and a set of libraries and tools necessary for running Java applications. The set of libraries includes rt.jar, which is a set of Java standard class libraries that provide a comprehensive set of APIs for performing common tasks such as reading and writing to the file system, networking, and graphical user interfaces.
 
 In addition to the JVM and the rt.jar library, the JRE also includes other tools, such as the Java plugin for web browsers and the Java Web Start technology for launching Java applications over the network.
