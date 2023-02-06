@@ -98,13 +98,76 @@ BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;
 # Collections
 <img width="800" alt="image" src="https://user-images.githubusercontent.com/71403288/216845669-28ae391d-7144-414b-8954-91c578ec012f.png">
 
+
 The collection interface extends another interface, Iterable, the root interface.
 
 **Implementation breakdown**
-> **Interfaces**: List, Map, Queue, Set
+> **Interfaces**: Map, List, Queue, Set
 
 > **Implementation Styles**: Array, Hash, Link or Tree
 
+## HashMap
+HashMap implements the interface Map. HashMap uses a hash function to map keys to indices in an array, where the values are stored. When two keys hash maps to the same index, they are stored in a linked list at that index (known as a "bucket"). From Java 8, if more than eight items map to a bucket, the linked list will be converted into a balanced binary tree. When you retrieve a value, the hashmap uses the key's hash code to find the corresponding bucket and then searches the linked list for the key-value pair. The default capacity of HashMap is 16, and the load factor is 0.75. Some other key features include:
+
+* Null keys and null values are allowed.
+* The order of the elements in the HashMap is not guaranteed to be the same as the order in which they were inserted.
+* HashMap is not synchronized, meaning multiple threads cannot access the HashMap simultaneously without external synchronization
+* HashMap is faster than HashTable, but it is not thread-safe
+
+## LinkedHashMap
+LinkedHashMap is a class in Java that extends the HashMap class and implements the Map interface. It provides a hash table data structure that maintains a doubly-linked list running through all its entries. LinkedHashMap works similarly to HashMap, using a hash function to map keys to indices in an array where values are stored. When two keys hash the same index, they are stored in a linked list at that index (known as a "bucket"). The difference is that in LinkedHashMap, the linked list also maintains the insertion order, allowing you to iterate over the elements in a predictable order. Some key features of LinkedHashMap in Java include:
+
+* Null keys and null values are allowed.
+* The order of the elements in the LinkedHashMap is predictable and is the order in which they were inserted.
+* LinkedHashMap is not synchronized, meaning multiple threads cannot access the LinkedHashMap simultaneously without external synchronization.
+* LinkedHashMap is slower than HashMap due to the overhead of maintaining the doubly-linked list, but it provides a predictable iteration order.
+
+## ArrayList
+ArrayList is a class in Java that implements the List interface and provides a dynamic array data structure. ArrayList uses an array as its underlying data structure and automatically resizes the array when elements are added or removed. When the array is resized, a new array is created with a larger or smaller size and the elements are copied into the new array. The default capacity is 10. Some key features of ArrayList in Java include:
+
+* Null elements are allowed.
+* The order of elements in the ArrayList is maintained
+* ArrayList is not synchronized, meaning multiple threads cannot access the ArrayList simultaneously without external synchronization.
+* ArrayList provides constant-time performance for the get and set operations and linear-time performance for the add and remove operations (on average)
+
+## Vector
+Vector is a class in Java that implements the List interface and provides a dynamic array data structure with additional synchronization capabilities. It is similar to ArrayList but provides a thread-safe version of the dynamic array.
+
+## Linked List
+Linked List is a class in Java that implements both the List and Dequeue interfaces and provides a linked list data structure. Some key features of the LinkedList in Java include:
+
+* Null elements are allowed
+* The order of elements in the LinkedList is maintained
+* LinkedList is not synchronized, meaning multiple threads cannot access the LinkedList simultaneously without external synchronization.
+* LinkedList provides constant-time performance for the add, remove, and get first operations and linear-time performance for the get and set operations (on average)
+
+## Priority Queue
+PriorityQueue is a class in Java that implements the Queue interface and provides a priority queue data structure. In a priority queue, elements are stored based on their priority so that the element with the highest priority is always removed first. Some key features of the PriorityQueue in Java include:
+
+* Null elements are allowed.
+* The PriorityQueue is not synchronized, meaning multiple threads cannot access the PriorityQueue simultaneously without external synchronization
+* The PriorityQueue provides logarithmic-time performance for the offer, poll, and peek operations
+
+## HashSet
+HashSet is a class in Java that implements the Set interface. Internally, HashSet is implemented using HashMap. Some key features of the HashSet in Java include:
+
+* Null elements are allowed.
+* The order of elements in the HashSet is not guaranteed and may change
+* The HashSet is not synchronized, meaning multiple threads cannot access the HashSet simultaneously without external synchronization
+
+## LinkedHashSet
+LinkedHashSet is a class in Java that implements the Set interface, and internally it uses the LinkedHashMap. In a linked hash set, elements are stored in a doubly-linked list, allowing for fast iteration of the set in the order in which elements were inserted. Some key features of the LinkedHashSet in Java include:
+
+* Null elements are allowed.
+* The LinkedHashSet maintains the order of elements in which they were inserted.
+* The LinkedHashSet is not synchronized, meaning multiple threads cannot access the LinkedHashSet simultaneously without external synchronization.
+
+## TreeSet
+TreeSet is a class in Java that implements the OrderedSet (> Set) interface and provides a Red-Black tree-based implementation of the set data structure. In a TreeSet, elements are stored in sorted order, allowing fast access to elements based on their value. Some key features of the TreeSet in Java include:
+
+* Null elements are not allowed.
+* The TreeSet maintains the elements in ascending order based on their natural order or a specified comparator.
+* The TreeSet is not synchronized, meaning multiple threads cannot access the TreeSet simultaneously without external synchronization.
 
 
 # Stream API
