@@ -90,7 +90,16 @@ In short:
 * **Function**/**Predicate** consumes and supplies
 
 # Collections
-//TODO
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/71403288/216845669-28ae391d-7144-414b-8954-91c578ec012f.png">
+
+The collection interface extends another interface, Iterable, the root interface.
+
+**Implementation breakdown**
+> **Interfaces**: List, Map, Queue, Set
+
+> **Implementation Styles**: Array, Hash, Link or Tree
+
+
 
 # Stream API
 
