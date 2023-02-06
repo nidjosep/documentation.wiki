@@ -53,41 +53,47 @@ System.gc() is a request or suggestion to Java runtime. It does not either guara
 
 Note: Runtime threads are paused when mark and sweep execute.
 
-# Lambda Functions
-## Consumer (Simple lambda function)
-Accepts arguments but provides no return value:
+# Lambda Expressions
+A lambda expression is a concise way to define an anonymous function in Java. It is a shorthand syntax for representing an instance of a functional interface, which is an interface that defines exactly one abstract method. Lambda expressions were introduced in Java 8 to improve the readability and conciseness of functional code.
 
+```
+Function<Integer, Integer> square = x -> x * x;
+```
+
+# Functional Interfaces
+A functional interface in Java is an interface that contains only one abstract method. These interfaces are designed to be used as a functional type and can be used to represent a function as an object. Some examples of functional interfaces in Java include:
+
+## Consumer
+java.util.function.Consumer<T> is a functional interface representing an operation that takes a single input argument and returns no result.
 ```
 Consumer<String> printItem = n -> System.out.println(n); Students.forEach(printItem);
 ```
 
 ## Supplier
-It takes no input but returns a value:
-
+java.util.function.Supplier<T> - a functional interface representing a supplier of results.
 ```
 Supplier<Double> rand = () => Math.random() * 100
 rand.get()
 ```
 
-## Function
-Accepts arguments and also provides a return value:
-
-```
-Function<String, String> Fn = n -> n * n;
-```
-
 ## Predicate
-Accepts a type (e.g. Integer when using IntPredicate) and returns a boolean value:
-
+java.util.function.Predicate<T> - a functional interface that represents a predicate (a function that returns a boolean value) and can be used to test an input argument against some condition.
 ```
 IntPredicate isEven = n -> n % 2 == 0 
 isEven.test(3);
 ```
 
-In short:
-* **Consumer** only consumes
-* **Supplier** only supplies
-* **Function**/**Predicate** consumes and supplies
+## Function
+java.util.function.Function<T, R> - a functional interface representing a function that takes one argument and returns a result.
+```
+Function<String, String> Fn = n -> n * n;
+```
+
+## BiFunction
+java.util.function.BiFunction<T, U, R> - a functional interface representing a function that takes two arguments and returns a result.
+```
+BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;
+```
 
 # Collections
 <img width="800" alt="image" src="https://user-images.githubusercontent.com/71403288/216845669-28ae391d-7144-414b-8954-91c578ec012f.png">
