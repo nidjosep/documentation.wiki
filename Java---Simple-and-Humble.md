@@ -95,6 +95,35 @@ java.util.function.BiFunction<T, U, R> - a functional interface representing a f
 BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;
 ```
 
+# Comparable
+The Comparable interface in Java defines elements' natural order for a particular class. When a class implements the Comparable interface, it must implement the compareTo method, which compares an instance of the class to another instance of the same. The compareTo method returns a negative integer, zero, or a positive integer, depending on whether the current instance is less than, equal to, or greater than the other instance, respectively:
+
+```
+@Override
+    public int compareTo(Person other) {
+        return Integer.compare(this.age, other.age);
+    }
+```
+
+# Comparator
+n Java, the Comparator interface defines custom comparison logic for collections (such as sorting lists) or objects. It allows sorting elements in a custom order, different than the natural ordering provided by the Comparable interface.
+
+A Comparator implementation takes two arguments and returns an integer, positive if the first argument should be sorted after the second, negative if the first argument should be sorted before the second, or zero if they are equal.
+
+```
+public class StringLengthComparator implements Comparator<String> {
+    @Override
+    public int compare(String s1, String s2) {
+        return Integer.compare(s1.length(), s2.length());
+    }
+}
+
+Collections.sort(names, new StringLengthComparator());
+```
+
+To sort a list of objects of a custom class, you need to either implement the Comparable interface and define the compareTo method or provide a separate Comparator implementation to define the sorting logic.
+
+
 # Collections
 <img width="800" alt="image" src="https://user-images.githubusercontent.com/71403288/216845669-28ae391d-7144-414b-8954-91c578ec012f.png">
 
