@@ -46,7 +46,66 @@ The ApplicationContext is a key interface in the Spring framework and provides a
 
 In other words, the ApplicationContext is a superset of the BeanFactory and provides all of its features and additional ones as listed above.
 
+# Spring - Main method
 
+In the Spring framework, as the main method is static, we can use the application context to access required instances.
+```
+    public static void main(String[] args) {
+        ApplicationContext context = new AnnotationConfigApplicationContext(ApplicationConfig.class);
+        MyService myService = context.getBean(MyService.class);
+        myService.greet();
+    }
+```
 
+If we are using SpringBoot, we can use @SpringBootApplication:
+```
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+```
 
+The above-mentioned implementation is usually used for Restful implementations where @Controller, @Service annotated classes are expected to handle the rest. If we want the main to access Spring-managed instances and invoke methods on it:
 
+```
+    public static void main(String[] args) {
+        ApplicationContext context = SpringApplication.run(Application.class, args);
+        MyService myService = context.getBean(MyService.class);
+        myService.greet();
+    }
+```
+
+# @SpringBootApplication annotation
+The @SpringBootApplication annotation combines several annotations commonly used in a Spring Boot application. It replaces the following annotations:
+
+@Configuration: Indicates that the class contains one or more @Bean methods and serves as a source of bean definitions for the application context.
+
+@EnableAutoConfiguration: Enables auto-configuration of the Spring Application Context, attempting to guess and configure beans that you are likely to need.
+
+@ComponentScan: Enables component scanning, allowing Spring to find and register components, such as controllers, services, and repositories.
+
+Additionally, when using the @SpringBootApplication annotation, you don't need to add the @PropertySource annotation, as it will automatically load properties from application.properties or application.yml in the classpath.
+
+Using the @SpringBootApplication annotation, you can simplify your configuration and avoid adding the annotations one by one. The @SpringBootApplication annotation is a convenient way to start a new Spring Boot application, but if you need more fine-grained control over the configuration, you can use the individual annotations instead.
+
+Without @SpringBootApplication, we might need a Configuration class with @Configuration and @ComponentScan annotations:
+```
+@Configuration
+@ComponentScan(basePackages = "com.nidjosep.spring") //all beans defined inside the package will be managed by the framework
+@PropertySource("classpath:application.properties") //load the resource file
+public class ApplicationConfig {
+
+    @Value("${greet.name}") //loads the property from the resource file
+    private String name;
+    @Bean
+    @Profile("dev") //uses the bean if -Dspring.profiles.active is set as dev
+    public MyService myServiceDev() {
+        return new MyService(name);
+    }
+
+    @Bean
+    @Profile("prod") //uses the bean if -Dspring.profiles.active is set as prod
+    public MyService myServiceProd() {
+        return new MyService("prod");
+    }
+}
+```
