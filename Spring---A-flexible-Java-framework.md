@@ -122,3 +122,14 @@ Spring provides several scopes for beans, which determine the lifecycle and visi
 * Session: The session scope is active in the context of an HTTP session, and a new instance of the bean is created for each HTTP session. This scope is only available when using a web-aware ApplicationContext.
 
 * Global session: The global session scope is similar to the session scope but is active across multiple web applications in a distributed environment. This scope is only available when using a web-aware ApplicationContext.
+```
+@Configuration
+public class ApplicationConfig {
+
+    @Bean
+    @Scope("prototype")
+    public MyBean myBean() {
+        return new MyBean();
+    }
+}
+```
