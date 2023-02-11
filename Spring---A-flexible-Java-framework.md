@@ -133,3 +133,21 @@ public class ApplicationConfig {
     }
 }
 ```
+
+# Spring AOP
+Spring AOP is the aspect-oriented programming support in the Spring Framework. It provides a way to modularize cross-cutting concerns, such as logging, transaction management, and security, into reusable aspects. This can lead to a cleaner and more maintainable codebase and improved separation of concerns.
+
+In Spring AOP, aspects are defined using plain Java classes and woven into the target object's bytecode at runtime using proxy-based or AspectJ-based approaches. The aspects can be applied to any object managed by the Spring IoC container, including POJOs (Plain Old Java Objects).
+
+```
+@Aspect
+@Component
+public class LoggingAspect {
+    @Before("execution(* com.example.service.*.*(..))")
+    public void logBefore(JoinPoint joinPoint) {
+        System.out.println("Before method: " + joinPoint.getSignature().getName());
+    }
+}
+```
+
+
