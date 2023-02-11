@@ -109,3 +109,16 @@ public class ApplicationConfig {
     }
 }
 ```
+
+# Bean Scopes
+Spring provides several scopes for beans, which determine the lifecycle and visibility of a bean in the application context. The following are the most commonly used scopes in Spring:
+
+* Singleton (default): The singleton scope means only one bean instance in the entire application context. This is the default scope for all beans.
+
+* Prototype: The prototype scope means that a new instance of the bean is created every time it is requested from the application context.
+
+* Request: The request scope is active only in the context of an HTTP request, and a new instance of the bean is created for each HTTP request. This scope is only available when using a web-aware ApplicationContext.
+
+* Session: The session scope is active in the context of an HTTP session, and a new instance of the bean is created for each HTTP session. This scope is only available when using a web-aware ApplicationContext.
+
+* Global session: The global session scope is similar to the session scope but is active across multiple web applications in a distributed environment. This scope is only available when using a web-aware ApplicationContext.
