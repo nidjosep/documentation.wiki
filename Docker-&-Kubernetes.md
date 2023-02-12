@@ -93,7 +93,22 @@ To start/stop the services defined in this docker-compose.yml file, you can use 
 docker-compose up (or down)
 ```
 
-# Creating docker image and orchestrating it using kubernetes (minikube)
+# Kubernetes
+Kubernetes is an open-source platform for automating the deployment, scaling, and management of containerized applications. It was originally developed by Google and is now maintained by the Cloud Native Computing Foundation (CNCF). Kubernetes provides a unified way to manage and deploy containers across a cluster of machines. This makes deploying, scaling, and managing containerized applications easier, particularly in large, complex production environments.
+
+The key components of Kubernetes include the
+
+* API server: exposes the Kubernetes API
+* Controller manager: runs controllers that make changes to the cluster state
+* etcd database: stores the cluster state. 
+
+Additionally, Kubernetes includes a number of extensions and plugins, such as ingress controllers, volume plugins, and network plugins, that can be used to enhance the platform's functionality.
+
+<img width="753" alt="image" src="https://user-images.githubusercontent.com/71403288/218330893-1b6317c2-18a5-4e31-b511-328d05408e63.png">
+
+Cluster is an instance of Kubernetes. Each cluster has at least one worker node and a control plane from where everything is monitored/managed.
+
+# Creating a docker image and orchestrating it using Kubernetes (minikube)
 
 Simple Dockerfile
 ```
