@@ -92,3 +92,67 @@ To start/stop the services defined in this docker-compose.yml file, you can use 
 ```
 docker-compose up (or down)
 ```
+
+# Creating docker image and orchestrating it using kubernetes (minikube)
+
+Simple Dockerfile
+```
+FROM openjdk:latest
+VOLUME /tmp
+COPY ./build/libs/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","/app.jar"]
+```
+
+BUILD: docker build . -t nidjosep/grocerycart 
+RUN: docker run -d -p <host-port>:<container-port> nidjosep/grocerycart
+
+Creating a namespace
+```
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: development
+```
+
+Creating a deployment.yml with both deployment and service definition (to expose port 80):
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grocerycart
+  namespace: development
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grocerycart
+  template:
+    metadata:
+      labels:
+        app: grocerycart
+    spec:
+      containers:
+      - name: grocerycart
+        image: nidjosep/grocerycart:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grocerycart
+  namespace: development
+spec:
+  selector:
+    app: grocerycart
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+  type: LoadBalancer
+
+```
+
+minikube tunnel enables a load balancer through which we can publicly access the service. Type can be set to ClusterIP also.
+
