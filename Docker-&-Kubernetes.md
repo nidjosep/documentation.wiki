@@ -192,3 +192,18 @@ spec:
 
 minikube tunnel enables a load balancer through which we can publicly access the service. Type can be set to ClusterIP also.
 
+
+# SecurityContext
+A SecurityContext in Kubernetes is an object that specifies security-related configuration settings for a pod or container. It defines how the container should be run from a security standpoint, such as what user or group it should run as, what privileges it should have, and what security settings it should inherit from the host.
+
+The SecurityContext can be specified in the pod specification or container specification, allowing you to control and secure the execution environment for containers. Some of the most important settings that can be specified in a SecurityContext include:
+
+* User and Group IDs: You can specify the user and group IDs that the container should run as, which can help to enforce least privilege principles and limit the impact of a security breach.
+
+* Privileged Mode: You can specify whether the container should run in privileged mode, which gives it access to all the host's resources, including the network and the host file system. This should be used with caution, as it increases the attack surface of the container.
+
+* Read-Only Root Filesystem: You can specify that the container's root filesystem should be read-only, which can prevent malicious code from making persistent changes to the system.
+
+* SELinux Labels: You can specify the SELinux labels for the container, which define the security context for the container in an SELinux-enabled environment.
+
+By using a SecurityContext, you can better control the security of your containers and ensure that they run in a secure environment. It is an important tool for securing your Kubernetes cluster and should be used appropriately to maintain the security of your applications and services.
