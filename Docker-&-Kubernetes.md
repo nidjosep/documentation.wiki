@@ -96,17 +96,38 @@ docker-compose up (or down)
 # Kubernetes
 Kubernetes is an open-source platform for automating the deployment, scaling, and management of containerized applications. It was originally developed by Google and is now maintained by the Cloud Native Computing Foundation (CNCF). Kubernetes provides a unified way to manage and deploy containers across a cluster of machines. This makes deploying, scaling, and managing containerized applications easier, particularly in large, complex production environments.
 
-The key components of Kubernetes include the
-
-* API server: exposes the Kubernetes API
-* Controller manager: runs controllers that make changes to the cluster state
-* etcd database: stores the cluster state. 
-
-Additionally, Kubernetes includes a number of extensions and plugins, such as ingress controllers, volume plugins, and network plugins, that can be used to enhance the platform's functionality.
-
 <img width="753" alt="image" src="https://user-images.githubusercontent.com/71403288/218330893-1b6317c2-18a5-4e31-b511-328d05408e63.png">
 
-Cluster is an instance of Kubernetes. Each cluster has at least one worker node and a control plane from where everything is monitored/managed.
+Cluster is an instance of Kubernetes. Each cluster has at least one worker node and a control plane from where everything is monitored/managed. The control plane in Kubernetes refers to the components that manage the state of the cluster. It includes the following key components:
+
+* API Server: The API server is the central management component of the control plane, and it exposes the Kubernetes API to other components and clients. It is responsible for serving the REST API and processing API requests.
+
+* etcd: etcd is a distributed key-value store that stores the configuration data for the cluster. It is used to store the cluster state, including the desired state of the system, the current state, and the history of changes to the system.
+
+* Controller Manager: The controller manager is responsible for running various controllers, such as the replication controller, which ensures that the desired number of replicas of a given application is running, and the endpoints controller, which manages service endpoints.
+
+* Scheduler: The scheduler is responsible for assigning pods to nodes in the cluster. It uses a variety of algorithms to determine the best placement for a given pod, taking into account factors such as available resources, network proximity, and other constraints.
+
+These components work together to ensure that the desired state of the cluster is maintained and that the cluster remains available and responsive to user requests. By abstracting the management of the cluster into a well-defined control plane, Kubernetes makes it easier for users to manage and scale their containerized applications.
+
+
+# Kubernetes Nodes
+In a Kubernetes cluster, a node is a worker machine that runs pod applications and services. Each node has a container runtime, such as Docker or CRI-O, installed to manage the containers on the node.
+
+There are two types of nodes in a Kubernetes cluster:
+
+* Master nodes: Master nodes are responsible for maintaining the cluster's desired state and ensuring that the cluster remains available and responsive. The master nodes run the control plane components, such as the API server, etcd, controller manager, and scheduler.
+
+* Worker nodes: Worker nodes are the nodes that run the applications and services in the form of pods. They receive commands and configurations from the master nodes and execute them. The worker nodes do not run any control plane components and are responsible for running the containers that make up the applications and services in the cluster.
+
+A node can be a master node or a worker node, or it can perform both roles if it is set up as a multi-role node. It is recommended to separate master nodes from worker nodes for security and performance reasons.
+
+Kubelet and Kube proxy are two key components in a Kubernetes node.
+
+* Kubelet: The kubelet is an agent that runs on each node in the cluster and ensures that the containers are running and healthy. It communicates with the API server to receive commands and configuration for the containers that it should run, and it also reports back to the API server about the status of those containers. The kubelet is responsible for starting, stopping, and managing containers, and it also communicates with the container runtime, such as Docker or CRI-O, to execute these tasks.
+
+* kubeproxy: kubeproxy is a network proxy that runs on each node in the cluster and is responsible for forwarding network traffic to and from the pods running on the node. It is also responsible for implementing network policies, such as allowing or denying traffic based on IP addresses or ports. kubeproxy provides an abstraction layer for network communication between pods and ensures that network traffic is directed to the correct destination.
+
 
 # Creating a docker image and orchestrating it using Kubernetes (minikube)
 
