@@ -106,7 +106,7 @@ The Comparable interface in Java defines elements' natural order for a particula
 ```
 
 # Comparator
-n Java, the Comparator interface defines custom comparison logic for collections (such as sorting lists) or objects. It allows sorting elements in a custom order, different than the natural ordering provided by the Comparable interface.
+In Java, the Comparator interface defines custom comparison logic for collections (such as sorting lists) or objects. It allows sorting elements in a custom order, different than the natural ordering provided by the Comparable interface.
 
 A Comparator implementation takes two arguments and returns an integer, positive if the first argument should be sorted after the second, negative if the first argument should be sorted before the second, or zero if they are equal.
 
