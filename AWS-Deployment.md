@@ -35,6 +35,13 @@ If you prefer not to use Git, use SCP to upload files directly from your local m
 scp -i /path/to/your-key.pem /path/to/your/file.txt ec2-user@ec2-xx-xx-xx-xx.compute-1.amazonaws.com:/var/www/html/
 ```
 
+#### Using WGET
+```bash
+wget https://github.com/yourusername/yourrepository/archive/refs/heads/main.zip
+sudo unzip main.zip -d /var/www/html/
+```
+
+
 ### 5. Set Permissions
 Adjust the permissions to ensure Apache can serve the files:
 ```bash
